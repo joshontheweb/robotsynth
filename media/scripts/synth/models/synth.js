@@ -5,6 +5,14 @@
     initialize: function() {
       var synth = this;
       this.context = new AudioContext();
+      // Browsers start audio suspended until the visitor clicks or presses a key
+      var context = this.context;
+      var resume = function() {
+        if (context.state === 'suspended') context.resume();
+      };
+      ['mousedown', 'keydown', 'touchstart'].forEach(function(name) {
+        document.addEventListener(name, resume, true);
+      });
       this.patches = new bs.collections.Patches();
       this.filter = new bs.models.Filter({type: 'lowpass'}, {context: this.context});
       this.oscillatorModule = new bs.models.OscillatorModule({}, {context: this.context});

@@ -21,7 +21,7 @@
     },
 
     filterMap: {
-      'lowpass': 0
+      'lowpass': 'lowpass'
     },
     
     defaults: {
